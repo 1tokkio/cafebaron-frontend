@@ -6,15 +6,15 @@ export function Hero() {
     <header id="top" className="relative flex min-h-[80vh] items-end overflow-hidden min-[860px]:min-h-screen">
       <div className="absolute inset-0 z-0">
         <Image
-          src="/images/hero.webp"
-          alt="Vista panorámica de la bahía desde la terraza"
+          src="/images/hero-nuevo.webp"
+          alt="Interior de Café Barón, barra de madera y pared de ladrillo blanco"
           fill
           priority
           className="object-cover"
           sizes="100vw"
         />
       </div>
-      <div className="absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(28,25,23,0.34)_0%,rgba(28,25,23,0.18)_42%,rgba(28,25,23,0.62)_100%)]" />
+      <div className="absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(28,25,23,0.58)_0%,rgba(28,25,23,0.48)_42%,rgba(28,25,23,0.78)_100%)]" />
 
       <div className="relative z-20 mx-auto w-full max-w-6xl px-6 pb-24 min-[860px]:pb-32">
         <div className="max-w-[760px]">
