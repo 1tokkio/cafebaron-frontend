@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="image-slot.js"></script>
+<meta name="ext-resource-dependency" content="uploads/unnamed%20(5).webp" data-resource-id="cbHero" />
+<meta name="ext-resource-dependency" content="uploads/unnamed.webp" data-resource-id="cbG1" />
+<meta name="ext-resource-dependency" content="uploads/unnamed%20(4).webp" data-resource-id="cbG2" />
+<meta name="ext-resource-dependency" content="uploads/unnamed%20(2).webp" data-resource-id="cbG3" />
+<meta name="ext-resource-dependency" content="uploads/unnamed%20(1).webp" data-resource-id="cbG4" />
+<meta name="ext-resource-dependency" content="uploads/unnamed%20(3).webp" data-resource-id="cbExp3" />
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: 'Inter', system-ui, sans-serif; color: #1C1917; background: #FAF7F2; -webkit-font-smoothing: antialiased; line-height: 1.6; }
+  a { color: #2E4A4F; text-decoration: none; transition: color .2s ease; }
+  a:hover { color: #A6785A; }
+  ::selection { background: #E8E0D5; }
+  .frns { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.02em; font-weight: 500; }
+  ::-webkit-scrollbar { height: 6px; width: 6px; }
+  ::-webkit-scrollbar-thumb { background: #E8E0D5; border-radius: 8px; }
+  @keyframes cbfade { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+</style>
+</helmet>
+
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" data-bg-color="#FAF7F2">
+    <rect width="400" height="300" fill="#FAF7F2"/>
+    <path d="M150 118 a32 32 0 0 0 0 64 Z" fill="#1C1917"/>
+    <rect x="190" y="118" width="60" height="26" rx="13" fill="#1C1917"/>
+    <rect x="190" y="156" width="60" height="26" rx="13" fill="#1C1917"/>
+    <text x="200" y="220" text-anchor="middle" font-family="Georgia, serif" font-size="20" letter-spacing="4" fill="#1C1917">CAFÉ BARÓN</text>
+  </svg>
+</template>
+<div style="width:100%; overflow-x:hidden;">
+
+<nav style="position:fixed; top:0; left:0; right:0; z-index:100; background:{{ navBg }}; backdrop-filter:{{ navBlur }}; -webkit-backdrop-filter:{{ navBlur }}; border-bottom:{{ navBorder }}; box-shadow:{{ navShadow }}; transition:background .3s ease, box-shadow .3s ease, border-color .3s ease;">
+  <div style="max-width:1200px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px;">
+    <a href="#top" style="display:flex; align-items:center; gap:11px;">
+      <img src="assets/logo-cream.png" alt="Café Barón" style="height:30px; width:auto; display:{{ logoCreamDisplay }};">
+      <img src="assets/logo-dark.png" alt="Café Barón" style="height:30px; width:auto; display:{{ logoDarkDisplay }};">
+      <span class="frns" style="font-weight:600; font-size:18px; letter-spacing:0.2em; color:{{ brandColor }};">CAFÉ BARÓN</span>
+    </a>
+    <div style="display:{{ navLinksDisplay }}; align-items:center; gap:34px;">
+      <a href="#carta" style="font-size:15px; color:{{ linkColor }};">Carta</a>
+      <a href="#lugar" style="font-size:15px; color:{{ linkColor }};">El lugar</a>
+      <a href="#visitanos" style="font-size:15px; color:{{ linkColor }};">Visítanos</a>
+      <a href="https://instagram.com/cafebaronvalparaiso" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:500; color:{{ linkColor }}; border:1px solid {{ navBtnBorder }}; padding:9px 16px; border-radius:9px; transition:all .2s ease;" style-hover="border-color:#A6785A; color:#A6785A;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+        Síguenos en Instagram
+      </a>
+    </div>
+    <button onClick="{{ toggleMobile }}" aria-label="Menú" style="display:{{ hamburgerDisplay }}; background:none; border:none; padding:8px; cursor:pointer; color:{{ brandColor }};">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<sc-if value="{{ mobileOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed; inset:0; z-index:200; background:#FAF7F2; display:flex; flex-direction:column; padding:24px;">
+    <div style="display:flex; align-items:center; justify-content:space-between;">
+      <span style="display:flex; align-items:center; gap:10px;"><img src="assets/logo-dark.png" alt="" style="height:26px; width:auto;"><span class="frns" style="font-weight:600; font-size:19px; letter-spacing:0.22em;">CAFÉ BARÓN</span></span>
+      <button onClick="{{ closeMobile }}" aria-label="Cerrar" style="background:none; border:none; padding:8px; cursor:pointer; color:#1C1917;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:8px; margin-top:48px;">
+      <a href="#carta" onClick="{{ closeMobile }}" class="frns" style="font-size:34px; color:#1C1917; padding:12px 0; border-bottom:1px solid #E8E0D5;">Carta</a>
+      <a href="#lugar" onClick="{{ closeMobile }}" class="frns" style="font-size:34px; color:#1C1917; padding:12px 0; border-bottom:1px solid #E8E0D5;">El lugar</a>
+      <a href="#visitanos" onClick="{{ closeMobile }}" class="frns" style="font-size:34px; color:#1C1917; padding:12px 0; border-bottom:1px solid #E8E0D5;">Visítanos</a>
+    </div>
+    <a href="https://instagram.com/cafebaronvalparaiso" target="_blank" rel="noopener" style="margin-top:auto; display:inline-flex; align-items:center; justify-content:center; gap:10px; background:#1C1917; color:#FAF7F2; padding:16px; border-radius:10px; font-size:16px; font-weight:500;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+      Síguenos en Instagram
+    </a>
+  </div>
+</sc-if>
+
+<header id="top" style="position:relative; min-height:{{ heroMinHeight }}; display:flex; align-items:flex-end; overflow:hidden;">
+  <div style="position:absolute; inset:0; z-index:0;">
+    <image-slot id="cb-hero" shape="rect" fit="cover" src="{{ heroSrc }}" placeholder="Vista panorámica de la bahía desde la terraza" style="width:100%; height:100%;"></image-slot>
+  </div>
+  <div style="position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(28,25,23,0.34) 0%, rgba(28,25,23,0.18) 42%, rgba(28,25,23,0.62) 100%);"></div>
+  <div style="position:relative; z-index:2; width:100%; max-width:1200px; margin:0 auto; padding:{{ heroPad }};">
+    <div style="max-width:760px;">
+      <span style="display:inline-block; color:#FAF7F2; font-size:13px; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:20px; opacity:.9;">Cerro Barón · Valparaíso</span>
+      <h1 class="frns" style="color:#FAF7F2; font-size:{{ heroTitleSize }}; line-height:1.04; margin:0 0 20px; font-weight:500;">Café de especialidad con la mejor vista de Valparaíso</h1>
+      <p style="color:#FAF7F2; font-size:19px; max-width:520px; margin:0 0 32px; opacity:.92;">Una pausa con luz natural, helado artesanal y la bahía completa frente a la terraza.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:14px;">
+        <a href="#carta" style="display:inline-flex; align-items:center; background:#1C1917; color:#FAF7F2; padding:15px 28px; border-radius:10px; font-size:16px; font-weight:500; transition:transform .2s ease, background .2s ease;" style-hover="background:#000; transform:translateY(-2px);">Ver la carta</a>
+        <a href="#visitanos" style="display:inline-flex; align-items:center; background:transparent; color:#FAF7F2; padding:15px 28px; border-radius:10px; font-size:16px; font-weight:500; border:1.5px solid rgba(250,247,242,.7); transition:all .2s ease;" style-hover="background:rgba(250,247,242,.12); border-color:#FAF7F2;">Cómo llegar</a>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute; bottom:0; left:0; right:0; z-index:3; background:rgba(28,25,23,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-top:1px solid rgba(250,247,242,.14);">
+    <div style="max-width:1200px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; gap:12px;">
+      <span style="width:9px; height:9px; border-radius:50%; background:{{ statusDot }}; box-shadow:0 0 0 3px {{ statusRing }};"></span>
+      <span style="color:#FAF7F2; font-size:14px; font-weight:500; letter-spacing:.01em;">{{ hoursText }}</span>
+    </div>
+  </div>
+</header>
+
+<section data-fade style="max-width:1200px; margin:0 auto; padding:96px 24px;">
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;">
+    <sc-for list="{{ props3 }}" as="p" hint-placeholder-count="3">
+      <div style="padding:36px 32px; border:1px solid #E8E0D5; border-radius:12px; background:#FAF7F2; transition:transform .25s ease, border-color .25s ease;" style-hover="transform:translateY(-4px); border-color:#A6785A;">
+        <div style="color:#A6785A; margin-bottom:22px;">{{ p.icon }}</div>
+        <h3 class="frns" style="font-size:23px; margin:0 0 10px; font-weight:500;">{{ p.title }}</h3>
+        <p style="font-size:15px; color:#57534E; margin:0;">{{ p.text }}</p>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="carta" data-fade style="background:#E8E0D5;">
+  <div style="max-width:1200px; margin:0 auto; padding:96px 24px;">
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:36px;">
+      <div>
+        <span style="display:block; color:#A6785A; font-size:13px; letter-spacing:.18em; text-transform:uppercase; margin-bottom:12px;">La carta</span>
+        <h2 class="frns" style="font-size:{{ h2Size }}; margin:0; font-weight:500; line-height:1.05;">Para quedarse horas</h2>
+      </div>
+      <p style="max-width:340px; color:#57534E; font-size:15px; margin:0;">Café filtrado, cocina de todo el día y heladería hecha en casa.</p>
+    </div>
+
+    <div style="display:flex; gap:10px; overflow-x:auto; padding-bottom:6px; margin-bottom:36px; border-bottom:1px solid rgba(28,25,23,.12); scrollbar-width:thin;">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="7">
+        <button onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}</button>
+      </sc-for>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1px; background:rgba(28,25,23,.1); border:1px solid rgba(28,25,23,.1); border-radius:12px; overflow:hidden;">
+      <sc-for list="{{ activeItems }}" as="it" hint-placeholder-count="6">
+        <div style="background:#FAF7F2; padding:22px 24px;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px;">
+            <h4 class="frns" style="font-size:18px; margin:0; font-weight:500;">{{ it.name }}</h4>
+            <span style="font-size:15px; font-weight:600; color:#A6785A; white-space:nowrap;">{{ it.price }}</span>
+          </div>
+          <sc-if value="{{ it.desc }}" hint-placeholder-val="{{ true }}"><p style="font-size:13.5px; color:#57534E; margin:6px 0 0;">{{ it.desc }}</p></sc-if>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="margin-top:36px;">
+      <a href="#visitanos" style="display:inline-flex; align-items:center; gap:10px; background:#1C1917; color:#FAF7F2; padding:15px 28px; border-radius:10px; font-size:15px; font-weight:500; transition:transform .2s ease, background .2s ease;" style-hover="background:#000; transform:translateY(-2px);">Ver carta completa
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="lugar" data-fade style="max-width:1200px; margin:0 auto; padding:96px 24px;">
+  <div style="display:grid; grid-template-columns:{{ lugarCols }}; gap:{{ lugarGap }}; align-items:center;">
+    <div>
+      <span style="display:block; color:#A6785A; font-size:13px; letter-spacing:.18em; text-transform:uppercase; margin-bottom:12px;">El lugar</span>
+      <h2 class="frns" style="font-size:{{ h2Size }}; margin:0 0 18px; font-weight:500; line-height:1.05;">Un rooftop con la bahía de frente</h2>
+      <p style="font-size:16px; color:#57534E; margin:0 0 16px;">Ventanales, mucha luz natural y una terraza abierta a la bahía de Valparaíso. Un espacio pensado para hacer una pausa larga.</p>
+      <p style="font-size:16px; color:#57534E; margin:0;">Ideal para trabajar tranquilo por la mañana o compartir una tarde de café y helado mirando el mar.</p>
+    </div>
+    <div style="{{ galleryStyle }}">
+      <image-slot id="cb-g1" shape="rounded" radius="12" src="{{ g1Src }}" placeholder="Terraza con vista a la bahía" style="{{ gBig }}"></image-slot>
+      <image-slot id="cb-g2" shape="rounded" radius="12" src="{{ g2Src }}" placeholder="Interior con ventanales" style="{{ gSmall }}"></image-slot>
+      <image-slot id="cb-g3" shape="rounded" radius="12" src="{{ g3Src }}" placeholder="Detalle de café" style="{{ gSmall }}"></image-slot>
+      <image-slot id="cb-g4" shape="rounded" radius="12" src="{{ g4Src }}" placeholder="Ambiente / mesas" style="{{ gWide }}"></image-slot>
+    </div>
+  </div>
+</section>
+
+<section data-fade style="background:#E8E0D5;">
+  <div style="max-width:1200px; margin:0 auto; padding:96px 24px;">
+    <div style="margin-bottom:36px;">
+      <span style="display:block; color:#A6785A; font-size:13px; letter-spacing:.18em; text-transform:uppercase; margin-bottom:12px;">Experiencias</span>
+      <h2 class="frns" style="font-size:{{ h2Size }}; margin:0; font-weight:500; line-height:1.05;">Distintas formas de venir</h2>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:20px;">
+      <sc-for list="{{ experiences }}" as="e" hint-placeholder-count="3">
+        <div style="background:#FAF7F2; border-radius:12px; overflow:hidden; display:flex; flex-direction:column; transition:transform .25s ease;" style-hover="transform:translateY(-4px);">
+          <div style="height:200px;">
+            <image-slot id="{{ e.slotId }}" shape="rect" src="{{ e.img }}" placeholder="{{ e.title }}" style="width:100%; height:100%;"></image-slot>
+          </div>
+          <div style="padding:26px 26px 30px; display:flex; flex-direction:column; flex:1;">
+            <h3 class="frns" style="font-size:21px; margin:0 0 8px; font-weight:500;">{{ e.title }}</h3>
+            <p style="font-size:15px; color:#57534E; margin:0 0 20px; flex:1;">{{ e.text }}</p>
+            <a href="#visitanos" style="display:inline-flex; align-items:center; gap:7px; color:#2E4A4F; font-size:14px; font-weight:500;">{{ e.cta }}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="visitanos" data-fade style="max-width:1200px; margin:0 auto; padding:96px 24px;">
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:48px;">
+    <div>
+      <span style="display:block; color:#A6785A; font-size:13px; letter-spacing:.18em; text-transform:uppercase; margin-bottom:12px;">Visítanos</span>
+      <h2 class="frns" style="font-size:{{ h2Size }}; margin:0 0 32px; font-weight:500; line-height:1.05;">Cerro Barón, Valparaíso</h2>
+      <div style="display:flex; flex-direction:column; gap:26px;">
+        <div>
+          <span style="display:block; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#A6785A; margin-bottom:6px;">Dirección</span>
+          <p style="margin:0; font-size:16px;">Av. Diego Portales 449, Cerro Barón,<br>Valparaíso, Chile</p>
+        </div>
+        <div style="border-top:1px solid #E8E0D5; padding-top:22px;">
+          <span style="display:block; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#A6785A; margin-bottom:6px;">Horarios</span>
+          <p style="margin:0; font-size:16px;">Lun a Vie · 8:30 – 20:00<br>Fin de semana y feriados · 9:30 – 19:00</p>
+        </div>
+        <div style="border-top:1px solid #E8E0D5; padding-top:22px;">
+          <span style="display:block; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#A6785A; margin-bottom:6px;">Contacto</span>
+          <p style="margin:0; font-size:16px;">+56 9 1234 5678<br><a href="https://instagram.com/cafebaronvalparaiso" target="_blank" rel="noopener">@cafebaronvalparaiso</a></p>
+        </div>
+        <a href="https://instagram.com/cafebaronvalparaiso" target="_blank" rel="noopener" style="align-self:flex-start; display:inline-flex; align-items:center; gap:10px; background:#1C1917; color:#FAF7F2; padding:14px 24px; border-radius:10px; font-size:15px; font-weight:500; transition:transform .2s ease, background .2s ease;" style-hover="background:#000; transform:translateY(-2px);">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+          Síguenos en Instagram
+        </a>
+      </div>
+    </div>
+    <div style="min-height:420px; border-radius:12px; overflow:hidden; border:1px solid #E8E0D5;">
+      <iframe title="Mapa Café Barón" src="https://maps.google.com/maps?q=Av.%20Diego%20Portales%20449%2C%20Cerro%20Bar%C3%B3n%2C%20Valpara%C3%ADso&t=&z=15&ie=UTF8&iwloc=&output=embed" style="width:100%; height:100%; min-height:420px; border:0; filter:grayscale(.15);" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<section data-fade style="background:#E8E0D5;">
+  <div style="max-width:1200px; margin:0 auto; padding:96px 24px;">
+    <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:40px;">
+      <span class="frns" style="font-size:52px; font-weight:600; line-height:1;">4,2</span>
+      <div>
+        <div style="color:#A6785A; font-size:20px; letter-spacing:2px;">★★★★<span style="color:#C9BEB0;">★</span></div>
+        <span style="font-size:14px; color:#57534E;">Basado en 164 opiniones de Google</span>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px;">
+      <sc-for list="{{ reviews }}" as="r" hint-placeholder-count="3">
+        <div style="background:#FAF7F2; border-radius:12px; padding:30px 28px; display:flex; flex-direction:column;">
+          <div style="color:#A6785A; font-size:16px; letter-spacing:2px; margin-bottom:16px;">{{ r.stars }}</div>
+          <p style="font-size:16px; color:#292524; margin:0 0 22px; flex:1; line-height:1.55;">{{ r.text }}</p>
+          <span class="frns" style="font-size:16px; font-weight:500;">{{ r.name }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<footer style="background:#1C1917; color:#FAF7F2;">
+  <div style="max-width:1200px; margin:0 auto; padding:72px 24px 40px;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:40px; padding-bottom:44px; border-bottom:1px solid rgba(250,247,242,.16);">
+      <div>
+        <img src="assets/logo-cream.png" alt="Café Barón" style="height:40px; width:auto; display:block; margin-bottom:18px;">
+        <span class="frns" style="font-weight:600; font-size:20px; letter-spacing:0.2em; display:block; margin-bottom:14px;">CAFÉ BARÓN</span>
+        <p style="font-size:14px; color:rgba(250,247,242,.66); margin:0; max-width:260px;">Cafetería de especialidad y heladería artesanal con vista a la bahía de Valparaíso.</p>
+      </div>
+      <div>
+        <span style="display:block; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#A6785A; margin-bottom:14px;">Navegación</span>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <a href="#carta" style="color:rgba(250,247,242,.82); font-size:14px;">Carta</a>
+          <a href="#lugar" style="color:rgba(250,247,242,.82); font-size:14px;">El lugar</a>
+          <a href="#visitanos" style="color:rgba(250,247,242,.82); font-size:14px;">Visítanos</a>
+        </div>
+      </div>
+      <div>
+        <span style="display:block; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#A6785A; margin-bottom:14px;">Dónde estamos</span>
+        <p style="font-size:14px; color:rgba(250,247,242,.82); margin:0 0 14px;">Av. Diego Portales 449,<br>Cerro Barón, Valparaíso</p>
+        <a href="https://instagram.com/cafebaronvalparaiso" target="_blank" rel="noopener" aria-label="Instagram" style="display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border:1px solid rgba(250,247,242,.28); border-radius:10px; color:#FAF7F2; transition:all .2s ease;" style-hover="border-color:#A6785A; color:#A6785A;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg>
+        </a>
+      </div>
+    </div>
+    <div style="padding-top:24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <span style="font-size:13px; color:rgba(250,247,242,.5);">© 2026 Café Barón · Valparaíso, Chile</span>
+      <span style="font-size:13px; color:rgba(250,247,242,.5);">Hecho con luz natural y buen café.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://instagram.com/cafebaronvalparaiso" target="_blank" rel="noopener" aria-label="Instagram" style="position:fixed; bottom:24px; right:24px; z-index:120; width:58px; height:58px; border-radius:50%; background:#A6785A; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 20px rgba(28,25,23,.28); transition:transform .2s ease;" style-hover="transform:scale(1.08);">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+</a>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1200,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { scrolled: false, activeTab: 0, mobileOpen: false, isMobile: false };
+
+  menu = [
+    { cat: 'Cafetería', items: [
+      { name: 'Ristretto', price: '$2.500' },
+      { name: 'Espresso', price: '$2.500' },
+      { name: 'Espresso doble', price: '$2.900' },
+      { name: 'Espresso Macchiato', price: '$2.900' },
+      { name: 'Americano', price: '$2.700' },
+      { name: 'Cortado', price: '$3.200' },
+      { name: 'Capuccino', price: '$3.200' },
+      { name: 'Flat White', price: '$3.600' },
+      { name: 'Latte', price: '$3.600' },
+      { name: 'Mocaccino', price: '$3.900' },
+      { name: 'Affogato / helado a elección', price: '$4.500' },
+      { name: 'Café helado', price: '$5.800' },
+      { name: 'V60 · filtrado', price: '$4.500' },
+      { name: 'Chemex · filtrado', price: '$5.500' },
+      { name: 'Iced Latte', price: '$4.200' },
+      { name: 'Iced Latte Vainilla', price: '$4.800' },
+      { name: 'Iced Americano', price: '$3.200' },
+      { name: 'Smoothie berries', price: '$4.200' },
+      { name: 'Smoothie tropical', price: '$4.200' },
+      { name: 'Adicionales', price: 'desde $500', desc: 'Leche de soya $1.000 · Shot extra $1.000 · Extra helado $2.000 · Sabores (vainilla, caramelo, avellana, amaretto) $500' },
+    ]},
+    { cat: 'Desayunos', items: [
+      { name: 'Promo Café Barón', price: '$5.800', desc: 'Café + 2 medialunas o blondie.' },
+      { name: 'Opción 1', price: '$7.000', desc: 'Café o té + sándwich miga jamón queso + muffin o blondie.' },
+      { name: 'Opción 2', price: '$8.500', desc: 'Café o té + paila de huevos + 2 tostadas + muffin o blondie.' },
+      { name: 'Opción 3', price: '$8.500', desc: 'Café o té + 2 tostadas con palta y queso + muffin o blondie.' },
+      { name: 'Para compartir', price: '$15.800', desc: '2 cafés o té + paila de huevos + tostadas + sándwich de miga + 2 medialunas.' },
+      { name: 'Paila de huevos revueltos', price: '$4.500' },
+      { name: 'Paila de huevos con jamón', price: '$4.800' },
+      { name: 'Vaso de jugo', price: '$1.000' },
+      { name: 'Palta', price: '$2.000' },
+    ]},
+    { cat: 'Brunch & Onces', items: [
+      { name: 'Brunch', price: '$15.900', desc: 'Bebida caliente + jugo naranja 200ml + sándwich (croissant o ciabatta) o tostón con palta y huevos + dulce o trozo de torta.' },
+      { name: 'Once para 1', price: '$10.990', desc: 'Té o café + sándwich miga jamón queso + trozo de torta casera.' },
+      { name: 'Once para 2', price: '$19.990', desc: 'Tetera o 2 cafés + 2 sándwich miga jamón queso + 2 trozos de torta casera o cheesecake.' },
+    ]},
+    { cat: 'Almuerzos & Sándwiches', items: [
+      { name: 'Menú del día', price: '$8.300', desc: 'Entrada + plato de fondo + vaso de jugo + café o té + pan. (12:00 a 15:30)' },
+      { name: 'Postre helado (extra)', price: '$2.500' },
+      { name: 'Miga · Jamón queso', price: '$4.200' },
+      { name: 'Miga · Ave mayo', price: '$4.200' },
+      { name: 'Miga · Ave palta', price: '$4.500' },
+      { name: 'Ciabatta · Carne mechada y queso', price: '$6.500' },
+      { name: 'Ciabatta · Salmón ahumado', price: '$6.500', desc: 'Queso crema, berro y ciboulette.' },
+      { name: 'Ciabatta · Pollo', price: '$6.500', desc: 'Lechuga, tomate, mayonesa y queso.' },
+      { name: 'Ciabatta · Pesto', price: '$6.000', desc: 'Queso, lechuga y tomate.' },
+      { name: 'Ciabatta · Pollo teriyaki', price: '$6.800', desc: 'Queso crema, ciboulette, palta y berros.' },
+      { name: 'Croissant · Jamón queso', price: '$4.400' },
+      { name: 'Croissant · Jamón serrano y queso', price: '$5.200' },
+      { name: 'Croissant · Salmón ahumado', price: '$5.800', desc: 'Queso crema, rúcula y pepino.' },
+      { name: 'Croissant plain', price: '$2.800', desc: 'Sin relleno.' },
+      { name: 'Pita vegetariano', price: '$5.800', desc: 'Lechuga, hummus, palta, tomate cherry y almendra laminada.' },
+    ]},
+    { cat: 'Ensaladas', items: [
+      { name: 'Ensalada de pollo', price: '$6.000' },
+      { name: 'Ensalada de camarón', price: '$6.500' },
+      { name: 'Ensalada de salmón ahumado', price: '$6.500' },
+      { name: 'Ensalada de jamón serrano', price: '$6.500' },
+    ]},
+    { cat: 'Heladería', items: [
+      { name: 'Helado 1 sabor', price: '$3.630', desc: 'Cocada, chocolate, cheesecake maracuyá, lúcuma, manjar, snickers, vainilla, avellana, menta chips, berries, alfajor chileno · sin azúcar: Nutella.' },
+      { name: 'Helado 2 sabores', price: '$4.730' },
+      { name: 'Waffle belga tradicional', price: '$2.800' },
+      { name: 'Waffle belga con helado', price: '$5.700' },
+      { name: 'Affogato', price: '$4.500' },
+      { name: 'Volcán de chocolate con helado', price: '$5.700' },
+    ]},
+    { cat: 'Dulces', items: [
+      { name: 'Medialuna tradicional', price: '$1.990' },
+      { name: 'Medialuna rellena con manjar', price: '$2.200' },
+      { name: 'Blondie', price: '$2.800' },
+      { name: 'Azucarado', price: '$2.800' },
+      { name: 'Cinnamon roll', price: '$2.800' },
+      { name: 'Brownie', price: '$2.800' },
+      { name: 'Muffin', price: '$2.200' },
+      { name: 'Pie de manzana', price: '$4.600' },
+      { name: 'Praline profiterol', price: '$4.600' },
+      { name: 'Pie de limón', price: '$3.800' },
+      { name: 'Cheesecake', price: '$4.200' },
+      { name: 'Tortas caseras', price: '$4.900' },
+      { name: 'Tiramisú', price: '$4.600' },
+    ]},
+    { cat: 'Té & Bebidas', items: [
+      { name: 'Chocolate caliente', price: '$3.900' },
+      { name: 'Chai Latte', price: '$3.900' },
+      { name: 'Matcha Latte', price: '$3.900' },
+      { name: 'Té (negro / Earl Grey)', price: '$2.500' },
+      { name: 'Infusión Enfusión · infusor 300ml', price: '$2.500' },
+      { name: 'Tetera 700 ml', price: '$4.200' },
+      { name: 'Recarga tetera 700 ml', price: '$2.800' },
+      { name: 'Pulpa de fruta', price: '$4.400' },
+      { name: 'Limonada tradicional', price: '$3.800' },
+      { name: 'Limonada menta jengibre', price: '$4.200' },
+      { name: 'Jugo de naranja recién exprimido', price: '$4.600' },
+      { name: 'Bebida / agua mineral', price: '$2.000' },
+    ]},
+  ];
+
+  icons = {
+    coffee: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>',
+    ice: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7 11 4.08 10.35a1 1 0 0 0 1.84 0L17 11"/><path d="M17 7A5 5 0 0 0 7 7"/><path d="M17 7a2 2 0 0 1 0 4H7a2 2 0 0 1 0-4"/></svg>',
+    view: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>',
+  };
+
+  componentDidMount() {
+    this.onScroll = () => {
+      const s = window.scrollY > 40;
+      if (s !== this.state.scrolled) this.setState({ scrolled: s });
+    };
+    this.onResize = () => {
+      const m = window.innerWidth < 860;
+      if (m !== this.state.isMobile) this.setState({ isMobile: m });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onResize);
+    this.onResize();
+    setTimeout(() => {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.style.animation = 'cbfade .7s cubic-bezier(.2,.6,.2,1) forwards';
+            obs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('[data-fade]').forEach(el => {
+        el.style.opacity = '0';
+        obs.observe(el);
+      });
+    }, 60);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onResize);
+  }
+
+  hours() {
+    const now = new Date();
+    const day = now.getDay();
+    const weekend = (day === 0 || day === 6);
+    const mins = now.getHours() * 60 + now.getMinutes();
+    const open = weekend ? 570 : 510;
+    const close = weekend ? 1140 : 1200;
+    const isOpen = mins >= open && mins < close;
+    const closeStr = weekend ? '19:00' : '20:00';
+    const openStr = weekend ? '9:30' : '8:30';
+    return {
+      text: isOpen ? ('Abierto ahora · Cierra ' + closeStr) : ('Cerrado ahora · Abre ' + openStr),
+      isOpen,
+    };
+  }
+
+  renderVals() {
+    const { scrolled, activeTab, mobileOpen, isMobile } = this.state;
+    const h = this.hours();
+    const R = (typeof window !== 'undefined' && window.__resources) || {};
+    const A = (id, path) => R[id] || path;
+
+    const tabBase = {
+      fontFamily: "'Inter', sans-serif", fontSize: '14px', fontWeight: 500,
+      whiteSpace: 'nowrap', padding: '9px 18px', borderRadius: '9px',
+      border: '1px solid transparent', cursor: 'pointer', transition: 'all .2s ease', flex: '0 0 auto',
+    };
+    const tabs = this.menu.map((m, i) => ({
+      label: m.cat,
+      onClick: () => this.setState({ activeTab: i }),
+      style: i === activeTab
+        ? { ...tabBase, background: '#1C1917', color: '#FAF7F2' }
+        : { ...tabBase, background: 'transparent', color: '#57534E', borderColor: 'rgba(28,25,23,.16)' },
+    }));
+
+    const props3 = [
+      { icon: this.svg(this.icons.coffee), title: 'Café de especialidad', text: 'Granos seleccionados y métodos filtrados. Extracción cuidada, taza a taza.' },
+      { icon: this.svg(this.icons.ice), title: 'Heladería artesanal', text: 'Helados hechos en casa, con ingredientes reales y sabores de temporada.' },
+      { icon: this.svg(this.icons.view), title: 'Vista panorámica', text: 'Una terraza con la mejor postal de la bahía para hacer una pausa.' },
+    ];
+
+    const experiences = [
+      { slotId: 'cb-exp1', img: A('cbG3', 'uploads/unnamed%20(2).webp'), title: 'Desayunos', text: 'Parte tu día con vista a la bahía: brunch, tostadas y café recién hecho.', cta: 'Ver desayunos' },
+      { slotId: 'cb-exp2', img: A('cbG4', 'uploads/unnamed%20(1).webp'), title: 'Once de cumpleaños', text: 'Celebra en grupo con una promoción especial para grupos de 3 o más.', cta: 'Reservar once' },
+      { slotId: 'cb-exp3', img: A('cbExp3', 'uploads/unnamed%20(3).webp'), title: 'Espacio para trabajar', text: 'Wifi, enchufes y buena luz natural. Quédate las horas que necesites.', cta: 'Conocer más' },
+    ];
+
+    const reviews = [
+      { stars: '★★★★★', text: 'La vista es increíble y se nota que el café es de especialidad. Me quedé toda la tarde trabajando.', name: 'Camila R.' },
+      { stars: '★★★★☆', text: 'El waffle con helado artesanal es imperdible. Lugar tranquilo y con mucha luz.', name: 'Diego M.' },
+      { stars: '★★★★★', text: 'Perfecto para el once. Atención cálida y la terraza con vista a la bahía es un lujo.', name: 'Fernanda S.' },
+    ];
+
+    const gallery = isMobile
+      ? {
+          galleryStyle: { display: 'flex', gap: '12px', overflowX: 'auto', scrollSnapType: 'x mandatory', paddingBottom: '4px' },
+          gBig: { flex: '0 0 82%', height: '300px', scrollSnapAlign: 'start' },
+          gSmall: { flex: '0 0 82%', height: '300px', scrollSnapAlign: 'start' },
+          gWide: { flex: '0 0 82%', height: '300px', scrollSnapAlign: 'start' },
+        }
+      : {
+          galleryStyle: { display: 'grid', gridTemplateColumns: '1.6fr 1fr 1fr', gridTemplateRows: '1fr 1fr', gap: '12px', height: '520px' },
+          gBig: { gridColumn: '1 / 2', gridRow: '1 / 3', width: '100%', height: '100%' },
+          gSmall: { width: '100%', height: '100%' },
+          gWide: { gridColumn: '2 / 4', gridRow: '2 / 3', width: '100%', height: '100%' },
+        };
+
+    return {
+      heroSrc: A('cbHero', 'uploads/unnamed%20(5).webp'),
+      g1Src: A('cbG1', 'uploads/unnamed.webp'),
+      g2Src: A('cbG2', 'uploads/unnamed%20(4).webp'),
+      g3Src: A('cbG3', 'uploads/unnamed%20(2).webp'),
+      g4Src: A('cbG4', 'uploads/unnamed%20(1).webp'),
+      logoDarkDisplay: scrolled ? 'block' : 'none',
+      logoCreamDisplay: scrolled ? 'none' : 'block',
+      navBg: scrolled ? 'rgba(250,247,242,0.86)' : 'transparent',
+      navBlur: scrolled ? 'blur(12px)' : 'none',
+      navBorder: scrolled ? '1px solid #E8E0D5' : '1px solid transparent',
+      navShadow: scrolled ? '0 1px 16px rgba(28,25,23,0.06)' : 'none',
+      brandColor: scrolled ? '#1C1917' : '#FAF7F2',
+      linkColor: scrolled ? '#1C1917' : '#FAF7F2',
+      navBtnBorder: scrolled ? 'rgba(28,25,23,.28)' : 'rgba(250,247,242,.55)',
+      navLinksDisplay: isMobile ? 'none' : 'flex',
+      hamburgerDisplay: isMobile ? 'block' : 'none',
+
+      mobileOpen,
+      toggleMobile: () => this.setState({ mobileOpen: true }),
+      closeMobile: () => this.setState({ mobileOpen: false }),
+
+      heroMinHeight: isMobile ? '80vh' : '100vh',
+      heroPad: isMobile ? '0 24px 96px' : '0 24px 128px',
+      heroTitleSize: isMobile ? '40px' : '64px',
+      h2Size: isMobile ? '32px' : '44px',
+
+      hoursText: h.text,
+      statusDot: h.isOpen ? '#5FA463' : '#C08457',
+      statusRing: h.isOpen ? 'rgba(95,164,99,.25)' : 'rgba(192,132,87,.25)',
+
+      tabs,
+      activeItems: this.menu[activeTab].items,
+      props3,
+      experiences,
+      reviews,
+
+      lugarCols: isMobile ? '1fr' : '0.9fr 1.1fr',
+      lugarGap: isMobile ? '36px' : '56px',
+      ...gallery,
+    };
+  }
+
+  svg(str) {
+    return React.createElement('span', { dangerouslySetInnerHTML: { __html: str }, style: { display: 'inline-flex' } });
+  }
+}
+</script>
+</body>
+</html>

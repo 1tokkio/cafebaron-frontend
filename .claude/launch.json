@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "cafebaron-dev",
+      "runtimeExecutable": "C:\\Users\\Usuario\\Desktop\\proyectos\\cafebaron\\frontend\\dev-wrapper.bat",
+      "runtimeArgs": [],
+      "port": 3000
+    }
+  ]
+}
