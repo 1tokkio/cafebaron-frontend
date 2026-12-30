@@ -6,8 +6,8 @@ export function Hero() {
     <header id="top" className="relative flex min-h-[80vh] items-end overflow-hidden min-[860px]:min-h-screen">
       <div className="absolute inset-0 z-0">
         <Image
-          src="/images/gallery-1.webp"
-          alt="Terraza de Café Barón con vista panorámica a la bahía de Valparaíso"
+          src="/images/hero-nuevo-enhanced.webp"
+          alt="Interior de Café Barón, barra de madera y pared de ladrillo blanco"
           fill
           priority
           className="object-cover object-[center_56%]"
